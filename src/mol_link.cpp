@@ -403,7 +403,7 @@ int pp_link(std::vector<pseudo_potential> * AB, std::vector<pseudo_potential> * 
 
 int shell_center_link(std::vector<int> * AB, std::vector<int> * A, std::vector<int> * B, int n_A){
     
-//     printf("WARNING: shell_link was not tested, lib_coef and shell_center were not coppied (see mol_link.cpp:236)\n\n");
+//     printf("WARNING: shell_link was not tested, lib_coef and shell_center were not copied (see mol_link.cpp:236)\n\n");
     
     int size_A=A->size();
     int size_B=B->size();
@@ -421,7 +421,7 @@ int shell_center_link(std::vector<int> * AB, std::vector<int> * A, std::vector<i
 
 int shell_lib_coef_link(std::vector<std::vector<double>> * AB, std::vector<std::vector<double>> * A, std::vector<std::vector<double>> * B){
     
-//     printf("WARNING: shell_link was not tested, lib_coef and shell_center were not coppied (see mol_link.cpp:236)\n\n");
+//     printf("WARNING: shell_link was not tested, lib_coef and shell_center were not copied (see mol_link.cpp:236)\n\n");
     
     int size_A=A->size();
     int size_B=B->size();

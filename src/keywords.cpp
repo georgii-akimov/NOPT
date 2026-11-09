@@ -26,7 +26,8 @@ vector<const char *>rhf_read{{"read"},
 
 //// TODO - kw for RHF gradient
 
-vector<const char*>rhf_gradient{ { "rhf_nuc_grad" } };
+vector<const char *>rhf_gradient{{"rhf_nuc_grad"},
+                                {"rhf_grad"}};
 
 vector<const char *>guess_kw{{"guess"}};
 

@@ -93,15 +93,15 @@ int AO_1el_from_2shells(double * M, std::vector<Shell> s1, std::vector<Shell> s2
     return 0;
 }
 
-int AO_1el_from_2shells_derivs(double* M, std::vector<Shell> s1, std::vector<Shell> s2, int dim1, int dim2, char* E, int r, int deriv_no) {
+int AO_1el_from_2shells_derivs(double* M, std::vector<Shell> s1, std::vector<Shell> s2, int dim1, int dim2, const char * E_deriv, int r, int deriv_no) {
     //// get ind of no of deriv 0 --6 -- last ind
     std::vector<Engine>* engines;
     //// !!!! TODO new2 function for derivs ONLY
 
     //// ??? TODO - ifs for derivatives
-    if (E == "sder")engines = &s_g_engines_deriv;
-    if (E == "tder")engines = &t_g_engines_deriv;
-    if (E == "vder")engines = &v_g_engines_deriv;
+    if (E_deriv == "sder")engines = &s_g_engines_deriv;
+    if (E_deriv == "tder")engines = &t_g_engines_deriv;
+    if (E_deriv == "vder")engines = &v_g_engines_deriv;
 
     double* MP;
     MP = new double[num_threads * (dim1 * dim2 + 64)];

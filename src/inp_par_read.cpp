@@ -161,6 +161,13 @@ int rhf_par::read_line(char * inp){
             exit(1);
         }
     }
+    //// TODO gradient for RHF
+    if (key_word_comp(inp, rhf_gradient)) {
+        ///// if (kw_to_kw(inp, guess_kw, guess_huckel_kw)) guess = GUESS_HUCKEL;
+        max_it = kw_to_i(inp, rhf_gradient, RHF_GRADIENT_DEFAULT);
+        fprintf(out_stream, "WARNING: RHF gradient is requested\n");
+        }
+    }
 
 //     if(key_word_comp(inp, rhf_read))
 //         read_guess=1;
@@ -2324,12 +2331,17 @@ std::vector<int> molecule_read_by_inp_par(molecule * M, inp_par * P){
         Mf[i].inp_mol_line       = P->mol_line      [i];
         if(mc) Mf[i].inp_act_space_line = P->act_space_line[i];
         
-        
+        getchar(); //// TODO delete
+        fflush(out_stream); //// TODO delete
+
         Mf[i].geom_read();
 //         Mf[i].geom_print();
         
         fprintf(out_stream,"                      charge   = %d\n",Mf[i].mol_charge);
         
+        getchar(); //// TODO delete
+        fflush(out_stream); //// TODO delete
+
         Mf[i].basis_name_read();
         fprintf(out_stream,"                      basis    = %s",Mf[i].basis_name);
         if(Mf[i].basis_in_lib)fprintf(out_stream," (library)\n");

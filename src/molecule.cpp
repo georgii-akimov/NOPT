@@ -3917,30 +3917,18 @@ int molecule::gen_1el_data(){
 
 //// TODO - gen 1el gradient data separately
 
-//// int molecule::gen_1el_data_gradients() {
-//// 
-////     calc_dS_AO();  //// cartesian derivatives of overlap -- see below in molecule.cpp
-////     calc_dH_AO();
-////     // calc_SM05();
-//// 
-//// //    calc_D_AO();
-//// 
-////     // if (print_dispersion + print_quadrupole) {
-////     //     alloc_Q_AO();
-////     //     calc_Q_AO();
-////     // }
-//// 
-//// 
-//// 
-////     return 0;
-//// }
+int molecule::gen_1el_data_gradients() {
+    calc_dS_AO();  //// cartesian derivatives of overlap -- see below in molecule.cpp
+    calc_dH_AO();
+    return 1;
+}
 
 
 
 
 int molecule::P_calc(){
     
-    fprintf(out_stream,"ERROR: P_calc is not transfered from doCI\n");
+    fprintf(out_stream,"ERROR: P_calc is not transferred from doCI\n");
     exit(1);
 //   P_AO = new double[n_ao*n_ao*3];
 //   
